@@ -325,7 +325,7 @@ mod tests {
     fn empty_transforms() {
         let sa_body = build_sa_body(&[]);
         let parsed = parse_sa_body(&sa_body);
-        assert!(parsed.is_empty());
+        assert!(parsed.is_empty(), "{parsed:?}");
     }
 
     #[test]
@@ -341,8 +341,8 @@ mod tests {
     #[test]
     fn parse_truncated_sa_body() {
         // Less than DOI + Situation = 8 bytes.
-        assert!(parse_sa_body(&[0; 7]).is_empty());
+        assert!(parse_sa_body(&[0; 7]).is_empty(), "{:?}", parse_sa_body(&[0; 7]));
         // DOI + Situation but no proposals.
-        assert!(parse_sa_body(&[0; 8]).is_empty());
+        assert!(parse_sa_body(&[0; 8]).is_empty(), "{:?}", parse_sa_body(&[0; 8]));
     }
 }

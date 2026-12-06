@@ -302,7 +302,7 @@ mod tests {
         assert_eq!(parsed.len(), 1);
         assert_eq!(parsed[0].number, 1);
         assert_eq!(parsed[0].protocol_id, 1); // IKE
-        assert!(parsed[0].spi.is_empty());
+        assert!(parsed[0].spi.is_empty(), "{:?}", parsed[0].spi);
         assert_eq!(parsed[0].transforms.len(), 8);
 
         // Verify first transform: AES-GCM-256.
@@ -335,7 +335,7 @@ mod tests {
     #[test]
     fn empty_proposals() {
         let sa_body = build_sa_body(&[]);
-        assert!(sa_body.is_empty());
-        assert!(parse_sa_body(&sa_body).is_empty());
+        assert!(sa_body.is_empty(), "{sa_body:?}");
+        assert!(parse_sa_body(&sa_body).is_empty(), "{:?}", parse_sa_body(&sa_body));
     }
 }

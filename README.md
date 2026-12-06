@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/StrongWind1/IKEWolf/actions/workflows/ci.yml"><img src="https://github.com/StrongWind1/IKEWolf/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="Cargo.toml"><img src="https://img.shields.io/badge/msrv-1.95-informational" alt="MSRV 1.95"></a>
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/msrv-1.100-informational" alt="MSRV 1.100"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
 </p>
 
@@ -41,7 +41,7 @@ Each hash is nine colon-separated hex fields, the format hashcat and ike-scan's 
 
 ## Installation
 
-IKEWolf is not on crates.io and has no prebuilt releases. Build it from source with Rust 1.95 or newer:
+IKEWolf is not on crates.io and has no prebuilt releases. Build it from source with Rust 1.100 or newer:
 
 ```sh
 cargo install --git https://github.com/StrongWind1/IKEWolf

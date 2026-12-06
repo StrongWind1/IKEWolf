@@ -128,7 +128,7 @@ jobs:
         run: cargo check --workspace --all-targets --all-features
 
   msrv:
-    name: msrv (1.95)
+    name: msrv (1.100)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -137,11 +137,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Rust 1.95 toolchain
+      - name: Install Rust 1.100 toolchain
         run: |
           set -euo pipefail
-          rustup toolchain install 1.95.0 --profile minimal --component clippy
-          rustup default 1.95.0
+          rustup toolchain install 1.100.1 --profile minimal --component clippy
+          rustup default 1.100.1
 
       - name: Cache cargo build artefacts
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
@@ -191,7 +191,7 @@ jobs:
           key: ubuntu-cargo-machete-v1
 
       # cargo-machete needs a newer rustc than the pinned project toolchain,
-      # so build the tool with stable while the check itself runs on 1.95.
+      # so build the tool with stable while the check itself runs on 1.100.
       - name: Install cargo-machete
         run: |
           set -euo pipefail

@@ -893,17 +893,16 @@ fn format_v1_notify_attributes(name: Ikev1NotifyType, data: &[u8]) -> String {
 
 fn format_v2_signature_hash_algorithms(data: &[u8]) -> String {
     let algos: Vec<&str> = data
-        .chunks_exact(2)
-        .filter_map(|c| {
-            let pair: &[u8; 2] = c.try_into().ok()?;
-            Some(match u16::from_be_bytes(*pair) {
-                1 => "SHA-1",
-                2 => "SHA-256",
-                3 => "SHA-384",
-                4 => "SHA-512",
-                5 => "Identity",
-                _ => "?",
-            })
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .map(|pair| match u16::from_be_bytes(*pair) {
+            1 => "SHA-1",
+            2 => "SHA-256",
+            3 => "SHA-384",
+            4 => "SHA-512",
+            5 => "Identity",
+            _ => "?",
         })
         .collect();
     format!("SignatureHashAlgorithms: {}", algos.join(", "))

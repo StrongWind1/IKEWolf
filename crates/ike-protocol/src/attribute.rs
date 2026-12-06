@@ -236,6 +236,6 @@ mod tests {
     #[test]
     fn empty_buffer_parse() {
         assert!(DataAttribute::parse(&[]).is_none());
-        assert!(DataAttribute::parse_all(&[]).is_empty());
+        assert!(DataAttribute::parse_all(&[]).is_empty(), "{:?}", DataAttribute::parse_all(&[]));
     }
 }

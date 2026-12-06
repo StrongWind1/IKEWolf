@@ -14,10 +14,9 @@ resolver = "3"
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.95"
+rust-version = "1.100"
 license = "Apache-2.0"
 repository = "https://github.com/StrongWind1/IKEWolf"
-homepage = "https://github.com/StrongWind1/IKEWolf"
 readme = "README.md"
 
 [workspace.dependencies]
@@ -30,7 +29,6 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 documentation = "https://github.com/StrongWind1/IKEWolf"
 description = "Pure-Rust IKE/IPsec security scanner: discovery, transform enumeration, vendor fingerprinting, and Aggressive Mode PSK hash extraction for authorized penetration testing."
 keywords = ["ike", "ipsec", "security", "pentest", "scanner"]

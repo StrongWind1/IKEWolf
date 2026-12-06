@@ -256,6 +256,6 @@ mod tests {
     fn empty_chain() {
         let (first_type, chain) = build_payload_chain(&[]);
         assert_eq!(first_type, 0);
-        assert!(chain.is_empty());
+        assert!(chain.is_empty(), "{chain:?}");
     }
 }
