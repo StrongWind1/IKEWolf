@@ -173,6 +173,8 @@ jobs:
     name: unused deps (machete)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      CARGO_MACHETE_VERSION: 0.10.1
     steps:
       - name: Checkout source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -188,16 +190,13 @@ jobs:
           path: |
             ~/.cargo/bin/cargo-machete
             ~/.cargo/registry/index/
-          key: ubuntu-cargo-machete-v1
+          key: ubuntu-cargo-machete-${{ env.CARGO_MACHETE_VERSION }}
 
-      # cargo-machete needs a newer rustc than the pinned project toolchain,
-      # so build the tool with stable while the check itself runs on 1.100.
       - name: Install cargo-machete
         run: |
           set -euo pipefail
           if ! command -v cargo-machete > /dev/null 2>&1; then
-            rustup toolchain install stable --profile minimal
-            cargo +stable install cargo-machete --locked
+            cargo install cargo-machete --version "${CARGO_MACHETE_VERSION}" --locked
           fi
 
       - name: cargo machete
@@ -216,7 +215,7 @@ jobs:
       - name: Lint YAML in .github
         run: |
           set -euo pipefail
-          python3 -m pip install --user --quiet yamllint
+          python3 -m pip install --user --quiet yamllint==1.38.0
           python3 -m yamllint --strict -c .yamllint.yml .github
 
   actionlint:
